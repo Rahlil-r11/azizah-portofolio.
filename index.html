@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Azizah — Portofolio</title>
+  <meta name="description" content="Portofolio pribadi Azizah. Web Developer & UI/UX Enthusiast." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root{
+      --accent:#6C5CE7;       /* ungu lembut */
+      --accent-2:#00D1B2;     /* teal */
+      --section-pad: 80px;
+    }
+    /* Spasi antar section */
+    section { padding: var(--section-pad) 0; }
+
+    /* Navbar glass */
+    .navbar-blur{
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.6);
+      border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+    [data-bs-theme="dark"] .navbar-blur{
+      background: rgba(16,16,16,.6);
+      border-color: rgba(255,255,255,.08);
+    }
+
+    /* Hero */
+    .hero{
+      position: relative;
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(108,92,231,.25), transparent 60%),
+                  radial-gradient(1000px 500px at 120% 10%, rgba(0,209,178,.18), transparent 60%);
+      overflow: clip;
+    }
+    .hero-badge{ letter-spacing:.08em }
+
+    .avatar{
+      width: 160px; height:160px; object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    }
+    [data-bs-theme="dark"] .avatar{ border-color: rgba(255,255,255,.1); }
+
+    /* Section title */
+    .section-title{ font-weight:800 }
+    .underline{ width:80px; height:4px; background:var(--accent); border-radius:999px }
+
+    /* Skills */
+    .skill-tag{ border:1px dashed rgba(0,0,0,.1); }
+    [data-bs-theme="dark"] .skill-tag{ border-color: rgba(255,255,255,.15); }
+
+    /* Project cards */
+    .card-project{ transition: transform .25s ease, box-shadow .25s ease; }
+    .card-project:hover{ transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+
+    /* Timeline */
+    .timeline{ position:relative; }
+    .timeline::before{
+      content:""; position:absolute; top:0; bottom:0; left:20px; width:4px; background:linear-gradient(var(--accent), var(--accent-2)); border-radius:999px;
+    }
+    .timeline-item{ position:relative; padding-left:64px; margin-bottom:32px; }
+    .timeline-item::before{ content:""; position:absolute; left:12px; top:6px; width:20px; height:20px; border-radius:50%; background:#fff; border:4px solid var(--accent); box-shadow:0 0 0 4px rgba(108,92,231,.15) }
+    [data-bs-theme="dark"] .timeline-item::before{ background: #111; }
+
+    /* Back to top */
+    #backToTop{ position: fixed; right: 18px; bottom: 18px; z-index: 1030; display:none }
+
+    /* Footer */
+    footer a{ text-decoration:none }
+
+    /* Utilities */
+    .btn-accent{ background:var(--accent); color:#fff }
+    .btn-accent:hover{ background:#5a4fe0; color:#fff }
+    .text-gradient{
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-blur">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Azizah</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Keahlian</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Proyek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Pengalaman</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimoni</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+          <li class="nav-item ms-lg-2">
+            <button id="themeToggle" class="btn btn-outline-secondary btn-sm"><i class="bi bi-moon-stars"></i></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-md-5 text-center text-md-start">
+          <img src="./azizah portofolio.jpg" alt="Foto Azizah" class="avatar mb-3 mb-md-4">
+          <div><span class="badge rounded-pill text-bg-light hero-badge">Tersedia untuk freelance</span></div>
+          <h1 class="display-5 fw-bolder mt-3 mb-2">Hai, saya <span class="text-gradient">Azizah</span>.</h1>
+          <p class="lead text-secondary">Web Developer & UI/UX Enthusiast yang senang membangun antarmuka bersih, cepat, dan mudah dipakai.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#projects" class="btn btn-accent btn-lg"><i class="bi bi-lightning-charge"></i> Lihat Proyek</a>
+            <a href="#contact" class="btn btn-outline-secondary btn-lg"><i class="bi bi-envelope"></i> Hubungi Saya</a>
+          </div>
+          <div class="d-flex gap-3 mt-4">
+            <a class="text-secondary" href="https://github.com/" target="_blank" rel="noreferrer"><i class="bi bi-github fs-4"></i></a>
+            <a class="text-secondary" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><i class="bi bi-linkedin fs-4"></i></a>
+            <a class="text-secondary" href="mailto:azizah@example.com"><i class="bi bi-envelope-at fs-4"></i></a>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="p-4 p-md-5 bg-body-tertiary rounded-4 shadow-sm">
+            <h2 class="h4 fw-bold mb-3">Ringkasan</h2>
+            <p class="mb-0">Saya berpengalaman membangun website responsif dengan Bootstrap, React, dan API modern. Fokus pada aksesibilitas, performa, dan pengalaman pengguna. Terbuka untuk kolaborasi produk digital, landing page, dashboard, hingga toko online.</p>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-6 col-lg-3"><div class="p-3 bg-body rounded-3 text-center shadow-sm"><div class="h4 mb-0">30+</div><small>Proyek selesai</small></div></div>
+            <div class="col-6 col-lg-3"><div class="p-3 bg-body rounded-3 text-center shadow-sm"><div class="h4 mb-0">15</div><small>Klien senang</small></div></div>
+            <div class="col-6 col-lg-3"><div class="p-3 bg-body rounded-3 text-center shadow-sm"><div class="h4 mb-0">4 th</div><small>Pengalaman</small></div></div>
+            <div class="col-6 col-lg-3"><div class="p-3 bg-body rounded-3 text-center shadow-sm"><div class="h4 mb-0">100%</div><small>Remote ready</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <h2 class="section-title mb-0">Tentang Saya</h2>
+        <div class="underline"></div>
+      </div>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="fs-5">Nama saya <strong>Azizah</strong>. Saya menikmati proses merancang dan mengembangkan produk digital yang berfokus pada kebutuhan pengguna. Nilai yang saya pegang: <em>simple, usable, reliable</em>.</p>
+          <ul class="list-unstyled row g-2">
+            <li class="col-sm-6"><i class="bi bi-geo-alt"></i> Domisili: Indonesia</li>
+            <li class="col-sm-6"><i class="bi bi-briefcase"></i> Role: Front-End / UI</li>
+            <li class="col-sm-6"><i class="bi bi-translate"></i> Bahasa: ID, EN</li>
+            <li class="col-sm-6"><i class="bi bi-mortarboard"></i> S1 Informatika</li>
+          </ul>
+          <div class="d-flex gap-2 mt-2">
+            <a href="#contact" class="btn btn-accent"><i class="bi bi-chat-dots"></i> Ajak Kolaborasi</a>
+            <a href="#" class="btn btn-outline-secondary"><i class="bi bi-download"></i> Unduh CV</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm">
+            <iframe srcdoc='<!DOCTYPE html><html><body style="margin:0;font-family:system-ui;background:#111;color:#fff;display:grid;place-items:center"><div style="text-align:center"><div style="font-size:56px">👩🏻‍💻</div><div style="opacity:.8">Coding is my happy place</div></div></body></html>'
+              title="Showreel" loading="lazy"></iframe>
+          </div>
+          <small class="text-secondary d-block mt-2">Cuplikan mini — bisa diganti video profil/portfolio Anda.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="bg-body-tertiary">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <h2 class="section-title mb-0">Keahlian</h2>
+        <div class="underline"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="mb-3"><strong>HTML/CSS</strong>
+            <div class="progress" role="progressbar" aria-label="HTML CSS" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: 90%">90%</div>
+            </div>
+          </div>
+          <div class="mb-3"><strong>JavaScript</strong>
+            <div class="progress" role="progressbar" aria-label="JavaScript" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: 85%">85%</div>
+            </div>
+          </div>
+          <div class="mb-3"><strong>Bootstrap</strong>
+            <div class="progress" role="progressbar" aria-label="Bootstrap" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: 90%">90%</div>
+            </div>
+          </div>
+          <div class="mb-3"><strong>React</strong>
+            <div class="progress" role="progressbar" aria-label="React" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: 75%">75%</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge text-bg-light skill-tag">Figma</span>
+            <span class="badge text-bg-light skill-tag">Git</span>
+            <span class="badge text-bg-light skill-tag">REST API</span>
+            <span class="badge text-bg-light skill-tag">SEO</span>
+            <span class="badge text-bg-light skill-tag">Responsive</span>
+            <span class="badge text-bg-light skill-tag">Accessibility</span>
+            <span class="badge text-bg-light skill-tag">Tailwind</span>
+            <span class="badge text-bg-light skill-tag">SASS</span>
+          </div>
+          <div class="alert alert-info mt-4 mb-0"><i class="bi bi-info-circle"></i> Senang mempelajari teknologi baru & siap menyesuaikan kebutuhan proyek.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <h2 class="section-title mb-0">Proyek Pilihan</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Project 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-project h-100">
+            <img src="https://picsum.photos/seed/app1/640/360" class="card-img-top" alt="Project 1">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Landing Page Brand</h5>
+              <p class="card-text">Landing page modern dengan hero interaktif dan optimasi konversi.</p>
+              <div class="mt-auto d-flex gap-2">
+                <span class="badge text-bg-secondary">Bootstrap</span>
+                <span class="badge text-bg-secondary">A11y</span>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+              <a class="btn btn-outline-secondary w-100" href="#" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-project h-100">
+            <img src="https://picsum.photos/seed/app2/640/360" class="card-img-top" alt="Project 2">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Dashboard Analytics</h5>
+              <p class="card-text">Dashboard responsif dengan chart dinamis & tema gelap.</p>
+              <div class="mt-auto d-flex gap-2">
+                <span class="badge text-bg-secondary">React</span>
+                <span class="badge text-bg-secondary">API</span>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+              <a class="btn btn-outline-secondary w-100" href="#" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- Project 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-project h-100">
+            <img src="https://picsum.photos/seed/app3/640/360" class="card-img-top" alt="Project 3">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Toko Online Mini</h5>
+              <p class="card-text">Katalog produk dengan keranjang belanja sederhana.</p>
+              <div class="mt-auto d-flex gap-2">
+                <span class="badge text-bg-secondary">JS</span>
+                <span class="badge text-bg-secondary">LocalStorage</span>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+              <a class="btn btn-outline-secondary w-100" href="#" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- Project 4 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-project h-100">
+            <img src="https://picsum.photos/seed/app4/640/360" class="card-img-top" alt="Project 4">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Company Profile</h5>
+              <p class="card-text">Website profil perusahaan yang profesional & cepat.</p>
+              <div class="mt-auto d-flex gap-2">
+                <span class="badge text-bg-secondary">SEO</span>
+                <span class="badge text-bg-secondary">Perf</span>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+              <a class="btn btn-outline-secondary w-100" href="#" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- Project 5 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-project h-100">
+            <img src="https://picsum.photos/seed/app5/640/360" class="card-img-top" alt="Project 5">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Aplikasi Event</h5>
+              <p class="card-text">Daftar acara, pemesanan tiket, & generate QR sederhana.</p>
+              <div class="mt-auto d-flex gap-2">
+                <span class="badge text-bg-secondary">Bootstrap</span>
+                <span class="badge text-bg-secondary">JS</span>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+              <a class="btn btn-outline-secondary w-100" href="#" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- Project 6 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-project h-100">
+            <img src="https://picsum.photos/seed/app6/640/360" class="card-img-top" alt="Project 6">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Portal Artikel</h5>
+              <p class="card-text">Blog cepat dengan pencarian dan pagination.</p>
+              <div class="mt-auto d-flex gap-2">
+                <span class="badge text-bg-secondary">SSR</span>
+                <span class="badge text-bg-secondary">Cache</span>
+              </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+              <a class="btn btn-outline-secondary w-100" href="#" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / TIMELINE -->
+  <section id="experience" class="bg-body-tertiary">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <h2 class="section-title mb-0">Pengalaman</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h5 class="mb-1">Front-End Developer — <span class="text-gradient">Freelance</span></h5>
+              <div class="text-secondary">Remote • 2022 — Sekarang</div>
+            </div>
+            <span class="badge rounded-pill text-bg-light">Kontrak</span>
+          </div>
+          <ul class="mt-2 mb-0">
+            <li>Membangun landing page konversi tinggi untuk berbagai brand.</li>
+            <li>Migrasi UI ke Bootstrap 5 & optimasi performa (Lighthouse & Core Web Vitals).</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h5 class="mb-1">UI/UX Intern — Studio Kreatif</h5>
+              <div class="text-secondary">Jakarta • 2021 — 2022</div>
+            </div>
+            <span class="badge rounded-pill text-bg-light">Magang</span>
+          </div>
+          <ul class="mt-2 mb-0">
+            <li>Riset pengguna & wireframing (Figma), kolaborasi dengan tim dev.</li>
+            <li>Meningkatkan retensi pengguna melalui perbaikan alur onboarding.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <h2 class="section-title mb-0">Testimoni</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div id="carouselTestimonials" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <figure class="p-4 p-lg-5 bg-body-tertiary rounded-4 shadow-sm mx-auto" style="max-width: 900px;">
+              <blockquote class="blockquote mb-3">“Azizah sangat rapi dan cepat. Landing page kami naik konversinya.”</blockquote>
+              <figcaption class="blockquote-footer mb-0">Rania — Brand Manager</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-item">
+            <figure class="p-4 p-lg-5 bg-body-tertiary rounded-4 shadow-sm mx-auto" style="max-width: 900px;">
+              <blockquote class="blockquote mb-3">“Komunikatif dan proaktif memberi solusi UI. Sangat direkomendasikan!”</blockquote>
+              <figcaption class="blockquote-footer mb-0">Andi — Product Owner</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-item">
+            <figure class="p-4 p-lg-5 bg-body-tertiary rounded-4 shadow-sm mx-auto" style="max-width: 900px;">
+              <blockquote class="blockquote mb-3">“Performa situs meningkat drastis, score Lighthouse hijau semua.”</blockquote>
+              <figcaption class="blockquote-footer mb-0">Salsa — CTO</figcaption>
+            </figure>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-body-tertiary">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <h2 class="section-title mb-0">Kontak</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="p-4 bg-body rounded-4 shadow-sm h-100">
+            <h5 class="fw-bold mb-3">Katakan Hai 👋</h5>
+            <form id="contactForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="name">Nama</label>
+                <input class="form-control" id="name" name="name" placeholder="Nama lengkap" required />
+                <div class="invalid-feedback">Nama wajib diisi.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="nama@email.com" required />
+                <div class="invalid-feedback">Masukkan email yang valid.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="message">Pesan</label>
+                <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+                <div class="invalid-feedback">Pesan tidak boleh kosong.</div>
+              </div>
+              <div class="d-grid d-sm-flex gap-2">
+                <button class="btn btn-accent" type="submit"><i class="bi bi-send"></i> Kirim</button>
+                <button class="btn btn-outline-secondary" type="reset"><i class="bi bi-x-circle"></i> Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 bg-body rounded-4 shadow-sm h-100">
+            <h5 class="fw-bold mb-3">Info</h5>
+            <div class="d-flex flex-column gap-2">
+              <div><i class="bi bi-envelope me-2"></i> azizah@example.com</div>
+              <div><i class="bi bi-telephone me-2"></i> +62 812-3456-7890</div>
+              <div><i class="bi bi-geo me-2"></i> Jakarta, Indonesia</div>
+            </div>
+            <hr/>
+            <h6 class="fw-bold">Preferensi Proyek</h6>
+            <ul class="mb-0">
+              <li>Website perusahaan, landing page, blog, dashboard.</li>
+              <li>Kerja remote, komunikasi via Slack/WA, repo Git.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div class="small text-secondary">© <span id="year"></span> Azizah. Dibuat dengan <i class="bi bi-heart-fill"></i> & Bootstrap.</div>
+      <div class="d-flex gap-3">
+        <a class="text-secondary" href="#home">Beranda</a>
+        <a class="text-secondary" href="#projects">Proyek</a>
+        <a class="text-secondary" href="#contact">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="backToTop" class="btn btn-dark rounded-circle p-3" aria-label="Kembali ke atas">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const targetId = a.getAttribute('href');
+        if(targetId.length > 1){
+          e.preventDefault();
+          document.querySelector(targetId)?.scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+
+    // Active link on scroll
+    const sections = document.querySelectorAll('section, header');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const setActive = () => {
+      let index = sections.length;
+      while(--index && window.scrollY + 100 < sections[index].offsetTop){}
+      navLinks.forEach(link => link.classList.remove('active'));
+      const id = sections[index].getAttribute('id');
+      const active = document.querySelector('.nav-link[href="#'+id+'"]');
+      active?.classList.add('active');
+    };
+    setActive();
+    window.addEventListener('scroll', setActive);
+
+    // Back to top visibility
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{
+      backBtn.style.display = window.scrollY > 500 ? 'inline-flex' : 'none';
+    });
+    backBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Theme toggle (light/dark) using Bootstrap 5.3 data attribute
+    const themeToggle = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const storedTheme = localStorage.getItem('theme');
+    const setTheme = (t)=>{ document.documentElement.setAttribute('data-bs-theme', t); localStorage.setItem('theme', t); themeToggle.innerHTML = t==='dark' ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon-stars"></i>'; };
+    setTheme(storedTheme || (prefersDark ? 'dark':'light'));
+    themeToggle.addEventListener('click', ()=>{
+      const current = document.documentElement.getAttribute('data-bs-theme');
+      setTheme(current==='dark' ? 'light' : 'dark');
+    });
+
+    // Contact form validation + mock submit
+    (function(){
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        if(!form.checkValidity()){
+          e.stopPropagation();
+          form.classList.add('was-validated');
+          return;
+        }
+        // Example: open mailto with prefilled subject & body
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const subject = encodeURIComponent('Halo, saya ingin bekerjasama');
+        const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
+        window.location.href = `mailto:azizah@example.com?subject=${subject}&body=${body}`;
+      });
+    })();
+  </script>
+</body>
+</html>
